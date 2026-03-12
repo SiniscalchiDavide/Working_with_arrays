@@ -1,21 +1,18 @@
-import { Component, input } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-user-item',
+  selector: 'app-user-list',
   standalone: true,
-  template: `
-    user-item -- Ecco la proprità name: {{ name() }}
-  `,
-  styles: [`
-    :host {
-      display: block;
-      font-weight: bold;
-      font-size: 1.5rem;
-      margin-bottom: 20px;
-    }
-  `]
+  imports: [],
+  templateUrl: './user-list.html',
+  styleUrl: './user-list.css'
 })
-export class UserItem {
-  // Input moderno per ricevere il nome dal componente padre
-  name = input<string>(''); 
+export class UserList {
+  // 1. Dichiariamo il nostro vettore di stringhe
+  names: string[]; 
+
+  constructor() {
+    // 2. Riempiamo il vettore con i nomi
+    this.names = ['Ari', 'Carlos', 'Felipe', 'Nate']; 
+  }
 }
